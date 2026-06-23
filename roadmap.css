@@ -1,0 +1,252 @@
+/* =============================================
+   SKILLPATH AI — Roadmap Stylesheet
+   ============================================= */
+
+.roadmap-page { background: var(--bg-primary); }
+
+/* ---- ROADMAP HEADER ---- */
+.roadmap-header {
+  padding: 32px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.roadmap-header-info h1 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.roadmap-header-info p { font-size: 14px; color: var(--text-muted); }
+
+.roadmap-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.filter-btn {
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--border-accent);
+  background: rgba(79,70,229,0.15);
+  color: #a5b4fc;
+}
+
+/* ---- TIMELINE ---- */
+.timeline-container {
+  padding: 40px 28px;
+  overflow-x: auto;
+}
+.timeline {
+  position: relative;
+  padding-bottom: 40px;
+}
+.timeline-line {
+  position: absolute;
+  left: 120px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--accent), var(--accent-cyan), transparent);
+  z-index: 0;
+}
+.timeline-year-block { margin-bottom: 48px; }
+.timeline-year {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.year-label {
+  width: 100px;
+  text-align: right;
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  background: var(--gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.year-dot {
+  width: 16px; height: 16px;
+  background: var(--gradient);
+  border-radius: 50%;
+  z-index: 1;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(79,70,229,0.5);
+  margin-left: 12px;
+}
+.timeline-items {
+  padding-left: 152px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.timeline-item {
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -33px;
+  width: 14px;
+  height: 1px;
+  background: var(--border);
+}
+.timeline-item:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-card-hover);
+  transform: translateX(6px);
+}
+.timeline-item.completed {
+  border-color: rgba(74,222,128,0.3);
+  background: rgba(74,222,128,0.04);
+}
+.timeline-item.in-progress {
+  border-color: var(--border-accent);
+  background: rgba(79,70,229,0.07);
+}
+.item-status {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.item-status.done { background: rgba(74,222,128,0.2); }
+.item-status.active { background: rgba(79,70,229,0.2); animation: glow-pulse 2s infinite; }
+.item-status.pending { background: rgba(255,255,255,0.06); }
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(79,70,229,0.3); }
+  50% { box-shadow: 0 0 0 8px rgba(79,70,229,0); }
+}
+.item-info { flex: 1; }
+.item-name { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.item-detail { font-size: 12px; color: var(--text-muted); display: flex; gap: 12px; }
+.item-tag {
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tag-skill { background: rgba(79,70,229,0.2); color: #a5b4fc; }
+.tag-cert { background: rgba(6,182,212,0.2); color: var(--accent-cyan); }
+.tag-project { background: rgba(251,146,60,0.2); color: #fb923c; }
+.tag-milestone { background: rgba(74,222,128,0.2); color: #4ade80; }
+
+.item-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.item-pct { font-size: 13px; font-weight: 700; color: var(--accent-cyan); }
+
+/* ---- SKILL NODES (visual map) ---- */
+.skill-map {
+  padding: 28px;
+  overflow-x: auto;
+}
+.skill-map-canvas {
+  min-width: 800px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.skill-track { margin-bottom: 36px; }
+.track-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+.skill-nodes {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+.skill-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+.skill-node:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(50% + 32px);
+  top: 32px;
+  width: 40px;
+  height: 2px;
+  background: var(--border);
+}
+.skill-node.done:not(:last-child)::after { background: var(--gradient); }
+.node-circle {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  z-index: 1;
+}
+.node-circle:hover {
+  border-color: var(--accent);
+  transform: scale(1.1);
+}
+.skill-node.done .node-circle {
+  border-color: #4ade80;
+  background: rgba(74,222,128,0.1);
+}
+.skill-node.active .node-circle {
+  border-color: var(--accent);
+  background: rgba(79,70,229,0.15);
+  box-shadow: 0 0 16px rgba(79,70,229,0.3);
+}
+.skill-node.locked .node-circle { opacity: 0.4; cursor: not-allowed; }
+.node-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 70px;
+}
+.node-connector { width: 48px; height: 2px; background: var(--border); margin: 0 -1px; align-self: center; }
+.node-connector.done { background: var(--gradient); }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+  .roadmap-header { flex-direction: column; align-items: flex-start; }
+  .timeline-items { padding-left: 130px; }
+  .timeline-line { left: 100px; }
+  .year-label { width: 80px; font-size: 18px; }
+}
